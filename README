@@ -1,0 +1,26 @@
+# you need to keep the public key , for an example  key.pub in the root folder from where you are 
+# calling the module.
+
+provider "aws" {
+    profile = "default"
+    region = "eu-north-1"
+}
+
+module "publickey" {
+    source = "..\\public key"
+    key_name = "hotstar"
+    public_key = file("${path.module}/key.pub")
+    
+}
+
+output "fingerprint" {
+    value = module.publickey.fingerprint
+}
+
+output "id" {
+    value = module.publickey.id
+}
+
+output "key_name" {
+    value = module.publickey.key_name
+    }
