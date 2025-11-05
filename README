@@ -7,7 +7,8 @@ provider "aws" {
 }
 
 module "publickey" {
-    source = "..\\public key"
+    source = "git::https://github.com/terra-git/terramodule_key_pair.git"
+    # source = "../publickey" # local directory
     key_name = "hotstar"
     public_key = file("${path.module}/key.pub")
     
@@ -24,3 +25,15 @@ output "id" {
 output "key_name" {
     value = module.publickey.key_name
     }
+
+    File Structure 
+    PROJ /
+        |
+        |__ root folder /
+        |               |____ main.tf  ( root module , from here calling child module)
+        |                               ( source = "../public key")
+        |
+        |__ publickey /
+                      |______ main.tf
+                      |______ variables.tf
+                      |______ outputs.tf

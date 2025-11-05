@@ -4,9 +4,11 @@ provider "aws" {
 }
 
 module "publickey" {
-    source = "..\\public key"
+    source = "git::https://github.com/terra-git/terramodule_key_pair.git"
+    # source = "../public key" # local directory
     key_name = "hotstar"
-    public_key = file("${path.module}/key.pub")
+    # store key.pub in teh folder from where u r calling the module
+    public_key = file("${path.module}/key.pub")  
     
 }
 
@@ -21,3 +23,4 @@ output "id" {
 output "key_name" {
     value = module.publickey.key_name
     }
+
